@@ -173,18 +173,6 @@ import crafttweaker.api.recipe.type.Recipe;
     ]
 });
 
-// ============================================================
-// 补齐：多方块结构里唯二「有方块、无配方」的外壳
-// ============================================================
-// 依据：config/techreborn/multiblock/*.json 的 keys 是结构权威，
-//   脚本应服从结构，而不是反过来改结构。全量审计后只剩这两个缺口。
-//
-//   high_power_casing   3 个结构：cultivation_vessel /
-//                       irradiated_mutagensis_chamber / space_elevator
-//                       （太空电梯要用 72 个）
-//   sps_casing          1 个结构：supercritical_polymerization_chamber
-
-// 高能机械外壳：钨钢 + 硅岩合金的高能腔体，配高级机框
 <recipetype:techreborn:precise_assembler>.addJsonRecipe("mbcasing.high_power_casing", {type: "techreborn:precise_assembler",
     outputs: [
         {id: "jsonreg:high_power_casing", count: 1}
@@ -197,8 +185,6 @@ import crafttweaker.api.recipe.type.Recipe;
     ]
 });
 
-// 耐超临界聚合外壳：氟聚合物内衬 + 化学惰性外壳 + 钨钢承压
-// 对应 SPS 超临界聚合腔（高温高压 + 强腐蚀环境）
 <recipetype:techreborn:precise_assembler>.addJsonRecipe("mbcasing.sps_casing", {type: "techreborn:precise_assembler",
     outputs: [
         {id: "jsonreg:sps_casing", count: 1}

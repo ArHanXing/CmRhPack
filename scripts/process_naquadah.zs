@@ -67,11 +67,12 @@ import crafttweaker.api.ingredient.IIngredient;
     time: 600,
     power: 128,
     outputs: [
-        {id: "techreborn:cell", count: 4, components: {"techreborn:fluid": "jsonreg:fluorotungsten_damping_fluid"}}
+        {id: "techreborn:cell", count: 40, components: {"techreborn:fluid": "jsonreg:fluorotungsten_damping_fluid"}}
     ],
     ingredients: [
         {count: 4, components: {"techreborn:fluid": "jsonreg:fluorocarbon_heavy_liquid"}, base: {item: "techreborn:cell"}, "fabric:type": "fabric:components"},
-        {item: "jsonreg:tungsten_dust", count: 2}
+        {item: "jsonreg:tungsten_dust", count: 2},
+        {count: 36, components: {"techreborn:fluid": "minecraft:empty"}, base: {item: "techreborn:cell"}, "fabric:type": "fabric:components"}
     ]
 });
 

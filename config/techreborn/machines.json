@@ -361,6 +361,16 @@
       "value": 10000
     }
   },
+  "large_heat_sink": {
+    "LargeHeatSinkMaxEnergy": {
+      "comment": "Large Heat Sink Max Energy",
+      "value": 1000000
+    },
+    "LargeHeatSinkMaxInput": {
+      "comment": "Large Heat Sink Max Input (Energy per tick)",
+      "value": 2048
+    }
+  },
   "large_compressor": {
     "LargeCompressorMaxInput": {
       "comment": "Large Compressor Max Input (Energy per tick)",
@@ -417,6 +427,16 @@
     "DigitalMinerBaseEnergyPerTick": {
       "comment": "Digital Miner draw in EU/t with 0 overclockers: 0.25A at LV (32 EU/t per amp) \u003d 8 EU/t",
       "value": 8
+    }
+  },
+  "large_canning_machine": {
+    "LargeCanningMachineMaxEnergy": {
+      "comment": "Large Canning Machine Max Energy",
+      "value": 100000
+    },
+    "LargeCanningMachineMaxInput": {
+      "comment": "Large Canning Machine Max Input (Energy per tick)",
+      "value": 512
     }
   },
   "compressor": {
@@ -813,7 +833,7 @@
     },
     "LargeRanchMaxEnergy": {
       "comment": "Large Ranch Max Energy",
-      "value": 10000
+      "value": 1000000
     }
   },
   "naquadah_deresonator": {
@@ -823,7 +843,7 @@
     },
     "NaquadahDeresonatorMaxInput": {
       "comment": "Naquadah Deresonator Max Input (Energy per tick)",
-      "value": 1024
+      "value": 8192
     }
   },
   "large_wire_mill": {

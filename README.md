@@ -57,31 +57,12 @@
 - 「更改试炼密室生成维度：永恒星光」（作者 `如果`）！
 - 部分材质出自 [光谱世界](https://github.com/DaFuqs/Spectrum)
 
----
+## 推荐的 Java 参数
+推荐的Java：Temurin JDK 26
 
-建议的 Java 参数（4GB内存）
 ```
-JRE: Temurin 26
 -server -XX:+UseG1GC -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:+PerfDisableSharedMem -XX:+UseCompactObjectHeaders -XX:+UseStringDeduplication -XX:MaxGCPauseMillis=150 -XX:G1HeapRegionSize=4M --add-modules=jdk.incubator.vector
 ```
 
-不要更新
-- 钠相关
-- EMI/JEI相关
-- owo-lib
-- 稳态
-- fast noise（引入无谓配置库zconfig）
-- more culling
-- RS2, RFS
+本参数只适用于 4GB 左右。
 
-打包：
-- 删除 `fuji/backup` `fuji/cache` `fuji/modules/home`
-- 调回快捷键 N 和 Q
-- 移除 ctgui
-- 移除 voxy 自编译版本
-- 移除 workspace 的贴图
-- 压缩 openloader 内的资源包，减小体积
-
-## 服务端mod
-- Ledger 类似于CoreProtect，查熊
-- EasyAuth 账号系统

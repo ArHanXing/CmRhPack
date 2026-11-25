@@ -8,9 +8,7 @@ import crafttweaker.api.recipe.type.Recipe;
 
 // 一、强化硅岩合金
 
-// --- 1. 强化批次（大化反，4 进 / 4 出）---
-// 既有基体：钨粉×7 + 富集硅岩粉×2 + 镍粉×1 → 硅岩合金粉×10（t2.zs，不改）
-// 强化改性：加钛（比强度）+ 铬（β稳定/抗氧化）+ 碳化硅（颗粒增强）
+// --- 1. 强化批次 ---
 <recipetype:techreborn:large_chemical_reactor>.addJsonRecipe("space.reinforced_alloy.dust", {type: "techreborn:large_chemical_reactor",
     time: 1200,
     power: 256,
@@ -26,7 +24,6 @@ import crafttweaker.api.recipe.type.Recipe;
 });
 
 // --- 2. 热强化锭（电高炉）---
-// 裸烧 5000 = 硅岩线圈上限；催化剂路线 4000 提前解锁
 <recipetype:techreborn:blast_furnace>.addJsonRecipe("space.reinforced_alloy.hot_ingot", {type: "techreborn:blast_furnace",
     outputs: [
         {id: "jsonreg:hot_reinforced_naquadah_alloy_ingot", count: 1}
@@ -42,14 +39,14 @@ import crafttweaker.api.recipe.type.Recipe;
 <recipetype:techreborn:blast_furnace>.addJsonRecipe("space.reinforced_alloy.hot_ingot_catalyzed", {type: "techreborn:blast_furnace",
     outputs: [
         {id: "jsonreg:hot_reinforced_naquadah_alloy_ingot", count: 1},
-        {id: "techreborn:cell", count: 2}
+        {id: "techreborn:cell", count: 1}
     ],
     time: 1200,
     heat: 4000,
     power: 256,
     ingredients: [
         {item: "jsonreg:reinforced_naquadah_alloy_dust", count: 1},
-        {count: 2, components: {"techreborn:fluid": "jsonreg:soul_injection_catalyst"}, base: {item: "techreborn:cell"}, "fabric:type": "fabric:components"}
+        {count: 1, components: {"techreborn:fluid": "jsonreg:soul_injection_catalyst"}, base: {item: "techreborn:cell"}, "fabric:type": "fabric:components"}
     ]
 });
 
@@ -95,20 +92,19 @@ import crafttweaker.api.recipe.type.Recipe;
     outputs: [
         {id: "techreborn:space_elevator_casing", count: 4}
     ],
-    time: 400,
+    time: 200,
     power: 256,
     ingredients: [
-        {count: 2, item: "jsonreg:reinforced_naquadah_alloy_plate"},
-        {count: 2, item: "jsonreg:duratium_frame"}
+        {count: 1, item: "jsonreg:reinforced_naquadah_alloy_plate"},
+        {count: 1, item: "jsonreg:duratium_frame"}
     ]
 });
 
 
-// 二、超高强度混凝土 UHPC
+
+// UHPC 线路
 
 // --- 1. 生石灰（方解石煅烧路线）---
-// 依据：CaCO₃ → CaO + CO₂
-// 这条是「方解石富集区」的路线；石膏煅烧路线见 t2.zs 的 gypsum_calcination（heat 1500）
 <recipetype:techreborn:blast_furnace>.addJsonRecipe("space.concrete.quicklime_from_calcite", {type: "techreborn:blast_furnace",
     outputs: [
         {id: "jsonreg:calcium_oxide_slag", count: 1}
@@ -122,7 +118,6 @@ import crafttweaker.api.recipe.type.Recipe;
 });
 
 // --- 2. 水泥熟料（高温烧结）---
-// 依据：真实熟料 CaO 65% / SiO₂ 21% / Al₂O₃ 6%，矿物相 C₃S + C₂S + C₃A
 <recipetype:techreborn:blast_furnace>.addJsonRecipe("space.concrete.clinker", {type: "techreborn:blast_furnace",
     outputs: [
         {id: "jsonreg:cement_clinker", count: 5}
@@ -163,7 +158,6 @@ import crafttweaker.api.recipe.type.Recipe;
 });
 
 // --- 5. UHPC 拌合料（大化反）---
-// 依据：极低水胶比 —— 1 单元水对 13 份胶凝料，远低于普通混凝土的约 0.5
 <recipetype:techreborn:large_chemical_reactor>.addJsonRecipe("space.concrete.uhpc", {type: "techreborn:large_chemical_reactor",
     time: 600,
     power: 128,
@@ -180,8 +174,6 @@ import crafttweaker.api.recipe.type.Recipe;
 });
 
 // --- 6. 蒸汽养护（OR 流体离心 + 蒸汽）---
-// 依据：真实 UHPC 必须约 90℃ 蒸汽养护才能达到最终强度，否则只到 60% 左右
-// 重跑 gen_large_machine_compat.py 后会自动镜像出 large_mixer 入口
 <recipetype:oritech:centrifuge_fluid>.addJsonRecipe("space.concrete.steam_curing", {type: "oritech:centrifuge_fluid",
     results: [{id: "jsonreg:structure_concrete", count: 1}],
     time: 200,
@@ -242,7 +234,6 @@ import crafttweaker.api.recipe.type.Recipe;
     I: {item: "jsonreg:naquadah_frame"}
 }});
 
-// --- 2. 动力模块（精密装配）---
 <recipetype:techreborn:precise_assembler>.addJsonRecipe("space.elevator.power_module", {type: "techreborn:precise_assembler",
     outputs: [
         {id: "techreborn:space_elevator_power_module", count: 1}
@@ -256,7 +247,6 @@ import crafttweaker.api.recipe.type.Recipe;
     ]
 });
 
-// --- 3. 组装机（精密装配）---
 <recipetype:techreborn:precise_assembler>.addJsonRecipe("space.elevator.assembler", {type: "techreborn:precise_assembler",
     outputs: [
         {id: "techreborn:space_elevator_assembler", count: 1}
@@ -271,7 +261,6 @@ import crafttweaker.api.recipe.type.Recipe;
     ]
 });
 
-// --- 4. 采矿机（精密装配）---
 <recipetype:techreborn:precise_assembler>.addJsonRecipe("space.elevator.miner", {type: "techreborn:precise_assembler",
     outputs: [
         {id: "techreborn:space_elevator_miner", count: 1}
@@ -286,3 +275,151 @@ import crafttweaker.api.recipe.type.Recipe;
     ]
 });
 
+
+// =====================================================================
+// T1 太空计划 —— 航天器制造与注油（CraftTweaker 层）
+// =====================================================================
+
+<recipetype:techreborn:space_elevator_assembler>.removeByName("techreborn:space_elevator_assembler/test");
+<recipetype:techreborn:space_elevator_miner>.removeByName("techreborn:space_elevator_miner/test");
+
+// 太空无人机 MK1 —— 采矿主力。钻头 + 双 HV 马达 + 钛框架
+<recipetype:techreborn:space_elevator_assembler>.addJsonRecipe("cmrh.space.t1.drone", {type: "techreborn:space_elevator_assembler",
+    time: 1200,
+    power: 512,
+    outputs: [
+        {id: "techreborn:space_drone_mk1", count: 1}
+    ],
+    ingredients: [
+        {count: 2, item: "jsonreg:titanium_frame"},
+        {count: 1, item: "techreborn:advanced_drill"},
+        {count: 2, item: "jsonreg:hv_electric_motor"},
+        {count: 4, item: "techreborn:advanced_circuit"}
+    ]
+});
+
+// 测绘探测器 MK1 —— 传感 + 发射 + 钛板
+<recipetype:techreborn:space_elevator_assembler>.addJsonRecipe("cmrh.space.t1.probe", {type: "techreborn:space_elevator_assembler",
+    time: 600,
+    power: 512,
+    outputs: [
+        {id: "techreborn:space_probe_mk1", count: 1}
+    ],
+    ingredients: [
+        {count: 8, item: "techreborn:titanium_plate"},
+        {count: 4, item: "jsonreg:mv_sensor"},
+        {count: 2, item: "jsonreg:mv_emitter"},
+        {count: 4, item: "techreborn:advanced_circuit"}
+    ]
+});
+
+// 登陆舱 MK1 —— 结构 + 四台 HV 马达
+<recipetype:techreborn:space_elevator_assembler>.addJsonRecipe("cmrh.space.t1.lander", {type: "techreborn:space_elevator_assembler",
+    time: 1800,
+    power: 512,
+    outputs: [
+        {id: "techreborn:space_lander_mk1", count: 1}
+    ],
+    ingredients: [
+        {count: 4, item: "jsonreg:titanium_frame"},
+        {count: 16, item: "techreborn:titanium_plate"},
+        {count: 4, item: "jsonreg:hv_electric_motor"},
+        {count: 8, item: "techreborn:advanced_circuit"}
+    ]
+});
+
+// 据点核心 MK1 —— 计算 + 结构，建据点时消耗
+<recipetype:techreborn:space_elevator_assembler>.addJsonRecipe("cmrh.space.t1.core", {type: "techreborn:space_elevator_assembler",
+    time: 2400,
+    power: 512,
+    outputs: [
+        {id: "techreborn:core_mk1", count: 1}
+    ],
+    ingredients: [
+        {count: 4, item: "jsonreg:titanium_frame"},
+        {count: 16, item: "techreborn:titanium_plate"},
+        {count: 16, item: "techreborn:advanced_circuit"},
+        {count: 4, item: "oritech:advanced_computing_engine"}
+    ]
+});
+
+
+// 二、注油（精密组装机，512 EU/t / 100 tick）
+
+// --- 无人机 ---
+<recipetype:techreborn:precise_assembler>.addJsonRecipe("cmrh.space.t1.drone.rp1", {type: "techreborn:precise_assembler",
+    time: 100,
+    power: 512,
+    outputs: [
+        {id: "techreborn:space_drone_mk1_powered", count: 1},
+        {id: "techreborn:cell", count: 4, components: {"techreborn:fluid": "minecraft:empty"}}
+    ],
+    ingredients: [
+        {count: 1, item: "techreborn:space_drone_mk1"},
+        {count: 4, components: {"techreborn:fluid": "jsonreg:rocket_fuel_rp1"}, base: {item: "techreborn:cell"}, "fabric:type": "fabric:components"}
+    ]
+});
+<recipetype:techreborn:precise_assembler>.addJsonRecipe("cmrh.space.t1.drone.methane", {type: "techreborn:precise_assembler",
+    time: 100,
+    power: 512,
+    outputs: [
+        {id: "techreborn:space_drone_mk1_powered", count: 1},
+        {id: "techreborn:cell", count: 2, components: {"techreborn:fluid": "minecraft:empty"}}
+    ],
+    ingredients: [
+        {count: 1, item: "techreborn:space_drone_mk1"},
+        {count: 2, components: {"techreborn:fluid": "jsonreg:rocket_fuel_methane"}, base: {item: "techreborn:cell"}, "fabric:type": "fabric:components"}
+    ]
+});
+
+// --- 探测器 ---
+<recipetype:techreborn:precise_assembler>.addJsonRecipe("cmrh.space.t1.probe.rp1", {type: "techreborn:precise_assembler",
+    time: 100,
+    power: 512,
+    outputs: [
+        {id: "techreborn:space_probe_mk1_powered", count: 1},
+        {id: "techreborn:cell", count: 4, components: {"techreborn:fluid": "minecraft:empty"}}
+    ],
+    ingredients: [
+        {count: 1, item: "techreborn:space_probe_mk1"},
+        {count: 4, components: {"techreborn:fluid": "jsonreg:rocket_fuel_rp1"}, base: {item: "techreborn:cell"}, "fabric:type": "fabric:components"}
+    ]
+});
+<recipetype:techreborn:precise_assembler>.addJsonRecipe("cmrh.space.t1.probe.methane", {type: "techreborn:precise_assembler",
+    time: 100,
+    power: 512,
+    outputs: [
+        {id: "techreborn:space_probe_mk1_powered", count: 1},
+        {id: "techreborn:cell", count: 2, components: {"techreborn:fluid": "minecraft:empty"}}
+    ],
+    ingredients: [
+        {count: 1, item: "techreborn:space_probe_mk1"},
+        {count: 2, components: {"techreborn:fluid": "jsonreg:rocket_fuel_methane"}, base: {item: "techreborn:cell"}, "fabric:type": "fabric:components"}
+    ]
+});
+
+// --- 登陆舱 ---
+<recipetype:techreborn:precise_assembler>.addJsonRecipe("cmrh.space.t1.lander.rp1", {type: "techreborn:precise_assembler",
+    time: 100,
+    power: 512,
+    outputs: [
+        {id: "techreborn:space_lander_mk1_powered", count: 1},
+        {id: "techreborn:cell", count: 4, components: {"techreborn:fluid": "minecraft:empty"}}
+    ],
+    ingredients: [
+        {count: 1, item: "techreborn:space_lander_mk1"},
+        {count: 4, components: {"techreborn:fluid": "jsonreg:rocket_fuel_rp1"}, base: {item: "techreborn:cell"}, "fabric:type": "fabric:components"}
+    ]
+});
+<recipetype:techreborn:precise_assembler>.addJsonRecipe("cmrh.space.t1.lander.methane", {type: "techreborn:precise_assembler",
+    time: 100,
+    power: 512,
+    outputs: [
+        {id: "techreborn:space_lander_mk1_powered", count: 1},
+        {id: "techreborn:cell", count: 2, components: {"techreborn:fluid": "minecraft:empty"}}
+    ],
+    ingredients: [
+        {count: 1, item: "techreborn:space_lander_mk1"},
+        {count: 2, components: {"techreborn:fluid": "jsonreg:rocket_fuel_methane"}, base: {item: "techreborn:cell"}, "fabric:type": "fabric:components"}
+    ]
+});

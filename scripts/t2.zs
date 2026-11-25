@@ -591,6 +591,19 @@ _reactor("t2.ori.reactor.nqdriamx2", "jsonreg:dual_naquadria_fuel_rod", 720000);
     ]
 });
 
+//镁铝合金板
+<recipetype:techreborn:blast_furnace>.addJsonRecipe("t2.tr.blast_furnace/magnalium_plate", {type: "techreborn:blast_furnace",
+    time: 200,
+    heat: 1500,
+    power: 128,
+    outputs: [
+        {id: "techreborn:magnalium_plate", count: 1},
+    ],
+    ingredients: [
+        {item: "techreborn:aluminum_plate", count: 2},
+        {item: "techreborn:magnesium_dust", count: 1}
+    ]
+});
 
 // =====================================================================
 // 硅岩合金 / 高速钢-G —— T2.4 收尾的两档合金 + 对应 EBF 线圈
@@ -649,18 +662,18 @@ _reactor("t2.ori.reactor.nqdriamx2", "jsonreg:dual_naquadria_fuel_rod", 720000);
         {item: "jsonreg:naquadah_alloy_dust", count: 1}
     ]
 });
-// 硅岩合金：2 单元灵魂注入催化剂把热量压到 3500（需要高速钢线圈），催化剂(cell)原样返还
+// 硅岩合金：灵魂注入催化剂把热量压到 3500（需要高速钢线圈），催化剂(cell)原样返还
 <recipetype:techreborn:blast_furnace>.addJsonRecipe("t2.tr.ebf.hot_naquadah_alloy_ingot_catalyzed", {type: "techreborn:blast_furnace",
     outputs: [
-        {id: "jsonreg:hot_naquadah_alloy_ingot", count: 1},
-        {id: "techreborn:cell", count: 2}
+        {id: "jsonreg:hot_naquadah_alloy_ingot", count: 2},
+        {id: "techreborn:cell", count: 1}
     ],
     time: 1200,
     heat: 3500,
     power: 256,
     ingredients: [
-        {item: "jsonreg:naquadah_alloy_dust", count: 1},
-        {count: 2, components: {"techreborn:fluid": "jsonreg:soul_injection_catalyst"}, base: {item: "techreborn:cell"}, "fabric:type": "fabric:components"}
+        {item: "jsonreg:naquadah_alloy_dust", count: 2},
+        {count: 1, components: {"techreborn:fluid": "jsonreg:soul_injection_catalyst"}, base: {item: "techreborn:cell"}, "fabric:type": "fabric:components"}
     ]
 });
 
@@ -784,7 +797,7 @@ _reactor("t2.ori.reactor.nqdriamx2", "jsonreg:dual_naquadria_fuel_rod", 720000);
         {id: "techreborn:cell", count: 2, components: {"techreborn:fluid": "jsonreg:recovered_ethanol"}}
     ],
     ingredients: [
-        {count: 2, components: {"techreborn:fluid": "jsonreg:torreya_tar"}, base: {item: "techreborn:cell"}, "fabric:type": "fabric:components"}
+        {count: 2, components: {"techreborn:fluid": "jsonreg:torreya_tar"}, base: {item: "techreborn:cell"}, "fabric:type": "fabric:components"},
         {count: 2, components: {"techreborn:fluid": "jsonreg:ethanol"}, base: {item: "techreborn:cell"}, "fabric:type": "fabric:components"}
     ]
 });
