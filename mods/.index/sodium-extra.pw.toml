@@ -1,24 +1,28 @@
-filename = 'sodium-extra-fabric-0.9.5+mc1.21.1.jar'
+filename = 'sodium-extra-fabric-0.9.6-beta.1+mc1.21.1.jar'
 name = 'Sodium Extra'
 side = ''
 x-prismlauncher-loaders = [ 'fabric' ]
 x-prismlauncher-mc-versions = [ '1.21.1' ]
-x-prismlauncher-release-type = 'release'
-x-prismlauncher-version-number = 'mc1.21.1-0.9.5+fabric'
+x-prismlauncher-release-type = 'beta'
+x-prismlauncher-version-number = 'mc1.21.1-0.9.6-beta.1+fabric'
 
 [download]
-hash = '2587475562472b7e5cdc8c2b4409de498815402156524242acbad9672a0c348288b9b3328ec82b9300593d1a02eb71022704742889e5b33b755f75709cf16827'
+hash = '0b23f20756b32fa57384cc1e8e9426c33cff38a026ed028305153f31df04ecf476130673bca1240b3a0cba11a424ce6771daad25e8888406e90cec054d0bae02'
 hash-format = 'sha512'
 mode = 'url'
-url = 'https://cdn.modrinth.com/data/PtjYWJkn/versions/CmiqMBZT/sodium-extra-fabric-0.9.5%2Bmc1.21.1.jar'
+url = 'https://cdn.modrinth.com/data/PtjYWJkn/versions/F1bh5wGE/sodium-extra-fabric-0.9.6-beta.1%2Bmc1.21.1.jar'
 
 [update.modrinth]
 mod-id = 'PtjYWJkn'
-version = 'CmiqMBZT'
+version = 'F1bh5wGE'
 
 [[x-prismlauncher-dependencies]]
 addonId = 'EE4vxUHj'
 type = 'OPTIONAL'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'AANobbMI'
+type = 'REQUIRED'
 
 [[x-prismlauncher-dependencies]]
 addonId = 'Bh37bMuy'
@@ -27,7 +31,3 @@ type = 'OPTIONAL'
 [[x-prismlauncher-dependencies]]
 addonId = 'YL57xq9U'
 type = 'OPTIONAL'
-
-[[x-prismlauncher-dependencies]]
-addonId = 'AANobbMI'
-type = 'REQUIRED'
